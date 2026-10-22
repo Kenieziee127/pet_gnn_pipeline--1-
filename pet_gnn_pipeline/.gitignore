@@ -1,0 +1,6 @@
+raw_uploads/
+data/raw/
+__pycache__/
+.env
+venv/
+import_pets.sql

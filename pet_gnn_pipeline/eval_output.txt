@@ -1,0 +1,28 @@
+============================================================
+Evaluation over 601 guardians x 239 pets (K=5)
+(benchmarked against rule-based compatibility ranking --
+ a stand-in ground truth until real adoption logs exist)
+============================================================
+Precision@5: 0.312
+Recall@5:    0.312
+F1@5:        0.312
+Top-1 match rate: 0.171
+
+============================================================
+SAMPLE RECOMMENDATIONS (top-3 pets per guardian)
+============================================================
+
+Guardian G001  (wants: Cat, No Preference, 5 years old and above, temperament pref: 'Low reaction to loud noises, children, o...')
+  #1 P079 - Nala (Cat, Any Breed, 5 months old - 8 months old)  score=0.854
+  #2 P230 - Autumn (Cat, American Shorthair, 1 year old - 5 years old)  score=0.851
+  #3 P169 - Daisy (Cat, Any Breed, 5 months old - 8 months old)  score=0.849
+
+Guardian G002  (wants: Cat, No Preference, 8 months old - 1 year old, temperament pref: 'Low daily energy; content with minimal p...')
+  #1 P079 - Nala (Cat, Any Breed, 5 months old - 8 months old)  score=0.800
+  #2 P169 - Daisy (Cat, Any Breed, 5 months old - 8 months old)  score=0.793
+  #3 P194 - Simba (Cat, Siamese, 5 months old - 8 months old)  score=0.783
+
+Guardian G003  (wants: Dog, Shih Tzu, 5 months old - 8 months old, temperament pref: 'Low reaction to loud noises, children, o...')
+  #1 P072 - Blade (Dog, Shih Tzu, 5 months old - 8 months old)  score=0.555
+  #2 P150 - Shadow (Dog, Shih Tzu, 8 months old - 1 year old)  score=0.548
+  #3 P099 - Tele (Dog, Shih Tzu, 8 months old - 1 year old)  score=0.540

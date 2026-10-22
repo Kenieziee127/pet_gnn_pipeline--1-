@@ -1,0 +1,52 @@
+============================================================
+data/guardians_clean.csv
+  rows: 601  columns: 22
+  columns: ['guardian_id', 'area', 'prior_experience', 'has_other_pets_provider', 'household_support', 'pref_pet_type', 'pref_breed', 'pref_age', 'pref_size', 'pref_sex', 'pref_activity_level', 'pref_temperament', 'has_children', 'has_other_pets_household', 'housing', 'air_conditioned', 'travel_rate', 'home_grooming', 'petshop_visit', 'meal_preparation', 'exercise', 'pet_place']
+  duplicate rows: 0
+  columns with missing values: none
+  area: {'Manila': 177, 'Malabon': 70, 'Pasig': 68, 'Quezon City': 60, 'Las Piñas': 50, 'Pasay': 43, 'North Caloocan': 32, 'Parañaque': 24, 'Valenzuela': 20, 'Taguig': 18, 'Mandaluyong': 10, 'South Caloocan': 10, 'San Juan': 8, 'Makati': 7, 'Marikina': 4}
+============================================================
+data/providers_pets_clean.csv
+  rows: 239  columns: 25
+  columns: ['pet_id', 'provider_id', 'provider_type', 'area', 'pet_type', 'pet_name', 'pet_age', 'pet_breed', 'pet_sex', 'pet_size', 'pet_temperament', 'friendly_with_children', 'interaction_other_animals', 'pet_activity_level', 'outdoor_frequency', 'grooming_frequency_dup', 'alone_tolerance', 'feeding_care', 'home_grooming', 'petshop_visit', 'exercise', 'housing', 'air_conditioned', 'care_instructions', 'photo_urls']
+  duplicate rows: 0
+  columns with missing values: {'care_instructions': 218, 'photo_urls': 200}
+  provider_type: {'Pet Owner': 222, 'Foster Caretaker': 17}
+  area: {'Pasig': 61, 'Malabon': 44, 'Manila': 42, 'Quezon City': 34, 'Pasay': 18, 'Las Piñas': 18, 'Valenzuela': 7, 'Taguig': 6, 'South Caloocan': 5, 'Mandaluyong': 4}
+  pet_type: {'Dog': 120, 'Cat': 85, 'Bird': 28, 'Both': 6}
+  pet_sex: {'Male': 155, 'Female': 84}
+============================================================
+raw_uploads (row counts only)
+   Pet_Provider_Data_Collection_Survey__Responses__-_Form_Responses_1__1_.csv -> rows: 39
+   _Pet_Guardian_Data_Collection_Survey__Responses__-_Form_Responses_1__1_.csv -> rows: 101
+============================================================
+data/graph.pt
+  type: dict
+  key: data | type: HeteroData | shape: None
+  key: compat | type: ndarray | shape: (601, 239)
+  key: guardian_ids | type: ndarray | shape: (601,)
+  key: pet_ids | type: ndarray | shape: (239,)
+  key: provider_ids | type: ndarray | shape: (239,)
+============================================================
+data/features.npz
+   guardian_shared (601, 46)
+   guardian_shared_raw (601, 33)
+   guardian_aux (601, 4)
+   pet_shared (239, 46)
+   pet_shared_raw (239, 33)
+   pet_aux (239, 4)
+   provider (239, 3)
+   guardian_ids (601,)
+   pet_ids (239,)
+   provider_ids (239,)
+============================================================
+data/feature_schema.json (top-level keys)
+   shared_feature_names -> 33
+   breed_vocab -> 15
+   guardian_shared_dim -> 46
+   guardian_shared_raw_dim -> 33
+   guardian_aux_dim -> 4
+   pet_shared_dim -> 46
+   pet_shared_raw_dim -> 33
+   pet_aux_dim -> 4
+   provider_dim -> 3
