@@ -66,6 +66,19 @@ DEBUG_ROUTES = os.getenv("ENABLE_DEBUG_ROUTES", "0") == "1"
 # Pet types that are not single animals and do not exist in the website's table
 HIDDEN_PET_TYPES = {"Both"}
 
+# Listings that are not domestic pets (compared in lower case)
+HIDDEN_BREEDS = {"bearded dragon", "capybara"}
+
+# A guardian may pick at most this many pet types
+MAX_PET_TYPES = 2
+
+
+def _is_hidden(row) -> bool:
+    """True for listings the website should never show or recommend."""
+    if str(row.get("pet_type", "")) in HIDDEN_PET_TYPES:
+        return True
+    return str(row.get("pet_breed", "")).strip().lower() in HIDDEN_BREEDS
+
 app = FastAPI(title="Pet Guardian GAT Recommender API")
 app.add_middleware(
     CORSMiddleware,
@@ -197,6 +210,7 @@ def health():
 def list_pets():
     df = _state["pets_df"]
     df = df[~df["pet_type"].astype(str).isin(HIDDEN_PET_TYPES)]
+    df = df[~df["pet_breed"].astype(str).str.strip().str.lower().isin(HIDDEN_BREEDS)]
     cols = [c for c in ["pet_id", "pet_name", "pet_type", "pet_breed", "pet_age", "pet_sex", "pet_size"] if c in df.columns]
     records = df[cols].to_dict(orient="records")
     for rec, (_, row) in zip(records, df.iterrows()):
@@ -221,14 +235,15 @@ def _build_recommendations(scores, pool_mask, k):
     def to_match_percent(raw_score: float) -> float:
         if score_range < 1e-8:
             return 100.0
-        return round(((raw_score - lo) / score_range) * 100, 1)
+        pct = ((raw_score - lo) / score_range) * 100
+        return round(max(0.0, min(100.0, pct)), 1)  # pets outside the pool get 0
 
     pets_df = _state["pets_df"]
     recs = []
     for p_idx in np.argsort(-scores):
         prow = pets_df.iloc[p_idx]
-        if str(prow.get("pet_type", "")) in HIDDEN_PET_TYPES:
-            continue  # group listings are not recommendable
+        if _is_hidden(prow):
+            continue  # group listings and non-domestic animals are not recommendable
         recs.append(
             RecommendedPet(
                 pet_id=str(prow.get("pet_id", "")),
@@ -308,8 +323,10 @@ class PreferenceAnswers(BaseModel):
     householdHasChildren: str | None = None
     housingType: str | None = None
     airConditioned: str | None = None
-    petType: str | None = None
+    petType: str | None = None  # single type (older clients)
+    petTypes: list[str] | None = None  # 1 to MAX_PET_TYPES types (checkbox)
     breedPreference: str | None = None
+    breedPreferences: dict[str, str] | None = None  # a breed per chosen type, e.g. {"Dog": "Shih Tzu"}
     ageRangePreference: str | None = None
     petSizePreference: str | None = None
     petSexPreference: str | None = None
@@ -335,42 +352,83 @@ class PreferenceRecommendResponse(BaseModel):
     recommendations: list[RecommendedPet]
 
 
+def _merge_round_robin(lists, k):
+    """Alternate between the per-type lists so every chosen type is represented.
+    Raw scores are not comparable across species, so we never sort them together."""
+    merged, seen, i = [], set(), 0
+    while len(merged) < k and any(i < len(lst) for lst in lists):
+        for lst in lists:
+            if i < len(lst) and lst[i].pet_id not in seen:
+                merged.append(lst[i])
+                seen.add(lst[i].pet_id)
+                if len(merged) >= k:
+                    break
+        i += 1
+    return merged
+
+
 @app.post("/recommend/preferences", response_model=PreferenceRecommendResponse)
 def recommend_for_preferences(request: PreferenceRecommendRequest):
-    try:
-        encoded = encode_answers(request.answers.model_dump())
-    except PetTypeRequired:
+    answers = request.answers.model_dump()
+
+    # petTypes (a list) wins; petType (a single value) still works for older clients
+    raw_types = answers.pop("petTypes", None) or ([answers.get("petType")] if answers.get("petType") else [])
+    breeds = answers.pop("breedPreferences", None) or {}
+    types = list(dict.fromkeys(t.strip() for t in raw_types if t and t.strip()))
+    if not types:
         raise HTTPException(
             status_code=422,
             detail="Choose your preferred type of pet to get matches tailored to you.",
         )
-    except UnsupportedPetType as unsupported:
-        label = unsupported.label.strip()
-        what = "that type of animal" if label.lower() == "other" else f"{label.lower()}s"
-        return PreferenceRecommendResponse(
-            pet_type=label,
-            recommendations=[],
-            message=f"We don't have any listings for {what} yet, so there's nothing to recommend.",
-        )
-    except AnswerError as error:
-        raise HTTPException(status_code=422, detail=f"{error.field}: {error.message}")
-
-    expected = _state["guardian_in_dim"]
-    if encoded.vector.shape[0] != expected:
+    if len(types) > MAX_PET_TYPES:
         raise HTTPException(
-            status_code=500,
-            detail=(
-                f"Feature size mismatch (got {encoded.vector.shape[0]}, model expects {expected}). "
-                "Re-run 02_feature_engineering.py -> 03 -> 04 so the model matches the encoder."
-            ),
+            status_code=422,
+            detail=f"Choose at most {MAX_PET_TYPES} types of pets.",
         )
 
-    scores = _score_new_guardian(encoded.vector)
-    pool_mask = species_pool_mask(_state["pets_df"]["pet_type"].tolist(), encoded.species_vector)
     k = min(request.k, len(_state["pet_ids"]))
+    expected = _state["guardian_in_dim"]
+    per_type_lists, labels, notes = [], [], []
+
+    for pet_type in types:
+        try:
+            per_type = {**answers, "petType": pet_type}
+            if breeds or len(types) > 1:
+                # each type gets its own breed; a type without one means "no preference"
+                per_type["breedPreference"] = breeds.get(pet_type) or ""
+            encoded = encode_answers(per_type)
+        except PetTypeRequired:
+            continue
+        except UnsupportedPetType as unsupported:
+            label = unsupported.label.strip()
+            what = "that type of animal" if label.lower() == "other" else f"{label.lower()}s"
+            notes.append(f"We don't have any listings for {what} yet.")
+            continue
+        except AnswerError as error:
+            raise HTTPException(status_code=422, detail=f"{error.field}: {error.message}")
+
+        if encoded.vector.shape[0] != expected:
+            raise HTTPException(
+                status_code=500,
+                detail=(
+                    f"Feature size mismatch (got {encoded.vector.shape[0]}, model expects {expected}). "
+                    "Re-run 02_feature_engineering.py -> 03 -> 04 so the model matches the encoder."
+                ),
+            )
+
+        scores = _score_new_guardian(encoded.vector)
+        pool_mask = species_pool_mask(_state["pets_df"]["pet_type"].tolist(), encoded.species_vector)
+        per_type_lists.append(_build_recommendations(scores, pool_mask, k))
+        labels.append(encoded.pet_type)
+
+    recommendations = _merge_round_robin(per_type_lists, k)
+    message = " ".join(notes) if notes else None
+    if not recommendations and not message:
+        message = "There is nothing to recommend yet."
     return PreferenceRecommendResponse(
-        pet_type=encoded.pet_type,
-        recommendations=_build_recommendations(scores, pool_mask, k),
+        pet_type=" + ".join(labels) if labels else ", ".join(types),
+        recommendations=recommendations,
+        message=message,
     )
 
 
