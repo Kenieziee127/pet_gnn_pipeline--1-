@@ -1,0 +1,28 @@
+==========================================================================
+Guardians (n): 601   Pets: 239   K: 5   benchmark: rule-based compatibility ranking
+==========================================================================
+Method                                 Precision@5 (M, SD)    Top-1 match 
+GAT model                              0.312, 0.251         0.171
+Random ranking                         0.019, 0.058         0.002
+Best fixed list (not personalised)     0.137, 0.172         0.082
+Plain feature similarity (no GNN)      0.430, 0.245         0.389
+(expected for a random ranking: Precision@5 = 0.021, top-1 = 0.0042)
+
+Paired comparison on Precision@5 (model minus baseline), Wilcoxon signed-rank, two-sided
+p-values adjusted for 3 comparisons (Bonferroni)
+--------------------------------------------------------------------------
+GAT model vs Random ranking
+  mean difference = +0.294, 95% bootstrap CI [+0.273, +0.314]
+  Wilcoxon: p < .001 (adjusted: p < .001), rank-biserial r = +0.98, guardians whose scores differed = 449/601
+  -> the model is significantly better than this baseline
+GAT model vs Best fixed list (not personalised)
+  mean difference = +0.175, 95% bootstrap CI [+0.153, +0.199]
+  Wilcoxon: p < .001 (adjusted: p < .001), rank-biserial r = +0.67, guardians whose scores differed = 419/601
+  -> the model is significantly better than this baseline
+GAT model vs Plain feature similarity (no GNN)
+  mean difference = -0.117, 95% bootstrap CI [-0.140, -0.095]
+  Wilcoxon: p < .001 (adjusted: p < .001), rank-biserial r = -0.51, guardians whose scores differed = 425/601
+  -> the BASELINE is significantly better than the model
+
+NOTE: there is no held-out test set, and the same pets and model are shared by all guardians,
+so the observations are not fully independent. Report the p-values as indicative.
