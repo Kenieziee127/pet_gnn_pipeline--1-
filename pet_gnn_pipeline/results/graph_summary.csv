@@ -1,0 +1,8 @@
+kind,name,source,target,count,feature_size_or_edge_features
+node,guardian,,,601,50
+node,pet,,,239,50
+node,provider,,,239,3
+edge,owns,provider,pet,239,0
+edge,owned_by,pet,provider,239,0
+edge,similar_to,pet,pet,956,1
+edge,self,guardian,guardian,601,0

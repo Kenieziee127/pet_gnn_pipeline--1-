@@ -1,0 +1,4 @@
+model,setting,params,runs,p_strict,p_strict_std,p_ties,p_ties_std,p_tol,p_tol_std,top1_ties,top1_ties_std,ndcg10,ndcg10_std
+RGCN,"default, no augmentation, 800 epochs",37600,5,0.5877,0.0122,0.6971,0.012,0.8171,0.014,0.5956,0.0506,0.8106,0.0043
+RGCN,"default + augmentation, 3000 ep",37600,5,0.7547,0.013,0.8646,0.013,0.9508,0.0094,0.833,0.0238,0.8493,0.0047
+RGCN,"tuned + augmentation, 3000 ep",37600,5,0.8404,0.0089,0.9495,0.0088,0.9982,0.001,0.9077,0.006,0.8801,0.0023

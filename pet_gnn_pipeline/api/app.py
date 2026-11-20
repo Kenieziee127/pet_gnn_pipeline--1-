@@ -1,5 +1,5 @@
 """
-Inference API for the Pet Guardian <-> Pet GAT recommender (deployment version).
+Inference API for the Pet Guardian <-> Pet recommender (deployment version, RGCN).
 
 Loads the trained graph + model ONCE at startup, runs a single forward pass
 to compute every guardian/pet embedding, and caches the resulting
@@ -16,6 +16,9 @@ Environment variables (set these on Render):
     ENABLE_DEBUG_ROUTES  "1" turns on /guardians, /guardians/{id} and /verify.
                          Leave it unset in production: those routes expose
                          the survey guardians' profiles.
+    MODEL_FILE           name of the model checkpoint inside the data/ folder.
+                         Default: best_model_rgcn_tuned.pt (the tuned RGCN).
+                         The old GAT checkpoint (best_model.pt) still loads.
 
 Changes from the development version:
     1. CORS origins come from ALLOWED_ORIGINS (no more "*").
@@ -23,6 +26,10 @@ Changes from the development version:
        ENABLE_DEBUG_ROUTES=1.
     3. Group listings (pet_type "Both") are hidden from /pets and from the
        recommendations, because they are not in the Supabase pets table.
+    4. The model is now the tuned RGCN (data/best_model_rgcn_tuned.pt). The
+       checkpoint stores its own settings, so the right model is rebuilt from
+       the file. Nothing about the responses changed, so the website needs no
+       changes. /health now also reports which model is loaded.
 """
 import os
 import pathlib
@@ -43,6 +50,7 @@ sys.path.insert(0, str(PIPELINE_DIR))
 sys.path.insert(0, str(API_DIR))
 
 from model import PetGuardianGAT  # noqa: E402
+from model_rgcn import PetGuardianRGCN  # noqa: E402
 from new_guardian import (  # noqa: E402
     AnswerError,
     PetTypeRequired,
@@ -62,6 +70,7 @@ ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 DEBUG_ROUTES = os.getenv("ENABLE_DEBUG_ROUTES", "0") == "1"
+MODEL_FILE = os.getenv("MODEL_FILE", "best_model_rgcn_tuned.pt")
 
 # Pet types that are not single animals and do not exist in the website's table
 HIDDEN_PET_TYPES = {"Both"}
@@ -79,7 +88,7 @@ def _is_hidden(row) -> bool:
         return True
     return str(row.get("pet_breed", "")).strip().lower() in HIDDEN_BREEDS
 
-app = FastAPI(title="Pet Guardian GAT Recommender API")
+app = FastAPI(title="Pet Guardian Recommender API (RGCN)")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -94,6 +103,36 @@ app.add_middleware(
 _state = {}
 
 
+def _build_model(ckpt):
+    """Rebuilds the network a checkpoint was saved from, using the settings stored in the file.
+    Older checkpoints (best_model.pt) have no 'kind' / 'config', so they load as the original GAT."""
+    kind = str(ckpt.get("kind", "gat")).lower()
+    cfg = ckpt.get("config") or {}
+    in_dims = ckpt["in_dims"]
+    if kind == "rgcn":
+        model = PetGuardianRGCN(
+            in_dims,
+            hidden_dim=cfg.get("hidden", 64),
+            out_dim=cfg.get("out_dim", 32),
+            num_layers=cfg.get("layers", 2),
+            dropout=cfg.get("dropout", 0.0),
+        )
+    elif kind == "gat":
+        model = PetGuardianGAT(
+            in_dims,
+            hidden_dim=cfg.get("hidden", 64),
+            out_dim=cfg.get("out_dim", 32),
+            heads=4,
+            num_layers=cfg.get("layers", 2),
+            dropout=cfg.get("dropout", 0.1),
+        )
+    else:
+        raise RuntimeError(f"Unknown model kind '{kind}' in {MODEL_FILE} (expected 'rgcn' or 'gat').")
+    model.load_state_dict(ckpt["model_state"])
+    model.eval()
+    return model, kind
+
+
 @app.on_event("startup")
 def load_model_and_data():
     graph_obj = torch.load(DATA_DIR / "graph.pt", weights_only=False)
@@ -101,12 +140,8 @@ def load_model_and_data():
     guardian_ids = list(graph_obj["guardian_ids"])
     pet_ids = list(graph_obj["pet_ids"])
 
-    ckpt = torch.load(DATA_DIR / "best_model.pt", weights_only=False)
-    model = PetGuardianGAT(
-        ckpt["in_dims"], hidden_dim=64, out_dim=32, heads=4, num_layers=2, dropout=0.1
-    )
-    model.load_state_dict(ckpt["model_state"])
-    model.eval()
+    ckpt = torch.load(DATA_DIR / MODEL_FILE, map_location="cpu", weights_only=False)
+    model, model_kind = _build_model(ckpt)
 
     x_dict = data.x_dict
     edge_index_dict = data.edge_index_dict
@@ -122,6 +157,7 @@ def load_model_and_data():
     pets_df["pet_id"] = pet_ids
 
     _state["model"] = model
+    _state["model_kind"] = model_kind
     _state["data"] = data
     _state["edge_attr_dict"] = edge_attr_dict
     _state["guardian_in_dim"] = int(data["guardian"].x.shape[1])
@@ -131,7 +167,10 @@ def load_model_and_data():
     _state["guardian_id_to_idx"] = {gid: i for i, gid in enumerate(guardian_ids)}
     _state["guardians_df"] = guardians_df
     _state["pets_df"] = pets_df
-    print(f"[startup] Loaded model + graph. {len(guardian_ids)} guardians, {len(pet_ids)} pets.")
+    print(
+        f"[startup] Loaded {model_kind.upper()} model ({MODEL_FILE}) + graph. "
+        f"{len(guardian_ids)} guardians, {len(pet_ids)} pets."
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -187,10 +226,10 @@ class RecommendedPet(BaseModel):
     exercise: str | None = None
     housing: str | None = None
     care_instructions: str | None = None
-    score: float  # raw cosine similarity from the model
+    score: float  # the model's raw compatibility score for this guardian-pet pair
     match_percent: float  # score min-max normalized against THIS guardian's pool of
     # considered species, so the UI shows a spread-out percentage instead of
-    # raw cosine similarity, which saturates near 1.0.
+    # raw scores, which can sit in a narrow band.
 
 
 class RecommendResponse(BaseModel):
@@ -203,7 +242,12 @@ class RecommendResponse(BaseModel):
 # ---------------------------------------------------------------------------
 @app.get("/health")
 def health():
-    return {"status": "ok", "guardians": len(_state["guardian_ids"]), "pets": len(_state["pet_ids"])}
+    return {
+        "status": "ok",
+        "guardians": len(_state["guardian_ids"]),
+        "pets": len(_state["pet_ids"]),
+        "model": _state.get("model_kind"),
+    }
 
 
 @app.get("/pets")
@@ -287,10 +331,12 @@ def recommend(guardian_id: str, k: int = 5):
 # embedding depends only on their own feature vector. A new person can be
 # scored the same way the survey guardians were: append them as one more
 # guardian node (with its own self-loop edge) and run the same forward pass.
+# (This is also exactly how the synthetic guardians were added when the RGCN
+# was trained, so the model sees the same kind of input.)
 # ---------------------------------------------------------------------------
 
 def _score_new_guardian(vector):
-    """Cosine-similarity score against every pet for one guardian feature vector."""
+    """Compatibility score against every pet for one guardian feature vector."""
     data = _state["data"]
     model = _state["model"]
     n = int(data["guardian"].x.shape[0])

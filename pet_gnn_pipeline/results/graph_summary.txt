@@ -1,0 +1,19 @@
+GRAPH SUMMARY
+======================================================================
+
+Node types
+----------------------------------------------------------------------
+type               count    feature size
+guardian             601              50
+pet                  239              50
+provider             239               3
+total              1,079
+
+Edge types
+----------------------------------------------------------------------
+edge type                                    edges edge features
+provider -[owns]-> pet                         239             0
+pet -[owned_by]-> provider                     239             0
+pet -[similar_to]-> pet                        956             1
+guardian -[self]-> guardian                    601             0  (all self-loops)
+total                                        2,035
