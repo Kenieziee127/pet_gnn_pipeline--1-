@@ -1,0 +1,568 @@
+AUGMENT REPORT
+============================================================
+Demo pets written: 592 (source file: data/providers_pets_clean.csv, 239 rows, seed 42)
+
+Counts by species:
+  Dog: 400
+  Cat: 192
+
+Alignment checks (every demo value must already exist in your data):
+  OK  provider_type: all values exist in your data
+  OK  area: all values exist in your data
+  OK  pet_age: all values exist in your data
+  OK  pet_sex: all values exist in your data
+  OK  pet_size: all values exist in your data
+  OK  pet_temperament: all values exist in your data
+  OK  friendly_with_children: all values exist in your data
+  OK  interaction_other_animals: within 1-5
+  OK  pet_activity_level: within 2-5
+  OK  outdoor_frequency: all values exist in your data
+  OK  grooming_frequency_dup: within 1-5
+  OK  alone_tolerance: within 1-5
+  OK  feeding_care: within 1-5
+  OK  home_grooming: within 1-5
+  OK  petshop_visit: within 1-5
+  OK  exercise: all values exist in your data
+  OK  housing: all values exist in your data
+  OK  air_conditioned: all values exist in your data
+  OK  missing values in the filled columns: 0
+  OK  pet_id is unique
+
+Breeds not found (3+ times) in your data, so their values are generic for the species (31):
+  Cat: Abyssinian
+  Cat: Bengal
+  Cat: Birman
+  Cat: Bombay
+  Cat: British Shorthair
+  Cat: Egyptian Mau
+  Cat: Russian Blue
+  Cat: Sphynx
+  Dog: American Bulldog
+  Dog: American Pit Bull Terrier
+  Dog: Basset Hound
+  Dog: Beagle
+  Dog: Boxer
+  Dog: English Cocker Spaniel
+  Dog: English Setter
+  Dog: German Shorthaired
+  Dog: Great Pyrenees
+  Dog: Havanese
+  Dog: Japanese Chin
+  Dog: Keeshond
+  Dog: Leonberger
+  Dog: Miniature Pinscher
+  Dog: Newfoundland
+  Dog: Pug
+  Dog: Saint Bernard
+  Dog: Samoyed
+  Dog: Scottish Terrier
+  Dog: Shiba Inu
+  Dog: Staffordshire Bull Terrier
+  Dog: Wheaten Terrier
+  Dog: Yorkshire Terrier
+
+Demo pet_size counts:
+  Lap pet-size ( 20cm - 35.5cm): 276
+  Average pet-size (35.5cm - 61cm): 207
+  Tiny pet-size (20cm): 77
+  Big pet-size (61cm and above): 32
+
+Notes:
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Abyssinian: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Bengal: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Birman: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - Bombay: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - British Shorthair: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Egyptian Mau: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Russian Blue: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - Sphynx: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Bulldog: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - American Pit Bull Terrier: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Basset Hound: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Beagle: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - Boxer: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Cocker Spaniel: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - English Setter: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - German Shorthaired: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Great Pyrenees: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Havanese: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Japanese Chin: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Keeshond: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Leonberger: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Miniature Pinscher: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Newfoundland: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Pug: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Saint Bernard: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Samoyed: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Scottish Terrier: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Shiba Inu: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Staffordshire Bull Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Wheaten Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+  - Yorkshire Terrier: no matching size label, kept the copied size
+
+All rows are flagged is_demo = True / data_origin = demo_synthetic. Values are generated, not observed.

@@ -1,0 +1,24 @@
+CLEANING REPORT
+============================================================
+Source: Oxford-IIIT Pet Dataset (CC BY-SA 4.0)
+Images listed in list.txt: 7349 across 37 breeds
+Photos kept: 592 (16 per breed requested, seed 42)
+Photos in the vet review sample: 185 (5 per breed, random)
+Converted to RGB: 0
+Skipped while picking: 11
+  - Abyssinian_11: too small (192x288)
+  - Bombay_112: too small (190x168)
+  - Bombay_82: too small (240x180)
+  - Bombay_1: too small (183x275)
+  - Egyptian_Mau_3: too small (183x275)
+  - Maine_Coon_249: too small (300x197)
+  - Maine_Coon_6: too small (183x275)
+  - Maine_Coon_1: too small (174x226)
+  - Ragdoll_1: too small (183x275)
+  - Sphynx_1: too small (183x275)
+  - miniature_pinscher_117: too small (200x150)
+
+Label checks / notes: 0
+
+Checks done: file exists and opens, minimum size, RGB conversion, exact-duplicate check, species cross-check (list.txt vs file name), breed name from file name (title case).
+NOT checked: whether the breed label itself is correct. That is what the vet review is for.

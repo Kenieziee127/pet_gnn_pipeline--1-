@@ -1,0 +1,12 @@
+Hit Rate@K and MAP@K on the 91 test guardians (+- = bootstrap standard deviation, 500 re-draws of the test guardians)
+==================================================================================================
+  K    Hit Rate (ties-ok)       MAP (ties-ok)   Hit Rate (tol 0.03)      MAP (tol 0.03)
+  1         0.934 +- 0.025      0.934 +- 0.025         1.000 +- 0.000      1.000 +- 0.000
+  3         1.000 +- 0.000      0.967 +- 0.010         1.000 +- 0.000      1.000 +- 0.000
+  5         1.000 +- 0.000      0.948 +- 0.011         1.000 +- 0.000      1.000 +- 0.000
+ 10         1.000 +- 0.000      0.924 +- 0.012         1.000 +- 0.000      0.975 +- 0.008
+
+Hit Rate@K = share of guardians with at least one relevant pet among the K recommended.
+MAP@K = mean average precision at K. Both have a ceiling of 1.0.
+Relevant = rule-based score at least as high as the rule's K-th best score (ties count).
+Single saved model (seed 42). For an across-seed +- use --retrain-seeds.
