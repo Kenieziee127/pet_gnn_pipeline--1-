@@ -20,6 +20,7 @@ and the scores get sharper with no change here.
 Environment variables (set on Render):
     SUPABASE_URL   e.g. https://abcdxyz.supabase.co
     SUPABASE_KEY   the key used to READ pets (see the notes in app.py)
+    PHOTO_BUCKET   Storage bucket that holds the pet photos. Default: pet-photos (the website's bucket).
 """
 import importlib.util
 import json
@@ -36,6 +37,7 @@ from new_guardian import PIPELINE_DIR, fe  # fe = the pipeline's own encoder
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
+PHOTO_BUCKET = os.getenv("PHOTO_BUCKET", "pet-photos")
 
 # Same settings the graph was built with (03_build_graph.py)
 SIMILAR_K = 4
@@ -48,7 +50,7 @@ GOOD_WITH_PETS_SCORE = 4
 COLUMNS = [
     "id", "name", "species", "breed", "age", "gender", "size", "area",
     "good_with_kids", "good_with_pets", "provider_type", "model_features",
-    "is_hidden", "created_at", "updated_at",
+    "is_hidden", "created_at", "updated_at", "photo_path", "photo_paths",
 ]
 
 
@@ -204,6 +206,26 @@ def _features(row):
     return mf if isinstance(mf, dict) else {}
 
 
+def photo_url(path):
+    """The public link of a photo, built the same way the website does it (the bucket is public).
+    A value that is already a link is kept as it is."""
+    if path is None or not str(path).strip():
+        return None
+    path = str(path).strip()
+    if re.match(r"^https?://", path, re.I):
+        return path
+    return f"{SUPABASE_URL}/storage/v1/object/public/{urllib.parse.quote(PHOTO_BUCKET)}/{urllib.parse.quote(path, safe='/')}"
+
+
+def photo_urls(row):
+    """All photo links of a listing, joined with ';' (the format the dataset pets use)."""
+    paths = row.get("photo_paths")
+    if not isinstance(paths, list) or not paths:
+        paths = [row.get("photo_path")] if row.get("photo_path") else []
+    links = [link for link in (photo_url(p) for p in paths) if link]
+    return ";".join(links) or None
+
+
 def new_report():
     """Collects labels the encoder did not recognise: {field: {values}}."""
     return defaultdict(set)
@@ -265,7 +287,7 @@ def encode_listing(row, report):
         "pet_age": row.get("age") or "",
         "pet_sex": row.get("gender") or "",
         "pet_size": row.get("size") or "",
-        "photo_urls": None,  # the website shows its own photos for these pets
+        "photo_urls": photo_urls(row),  # so the matches the API returns show their photos
         "area": row.get("area"),
         "provider_type": row.get("provider_type"),
         "_origin": "provider",
