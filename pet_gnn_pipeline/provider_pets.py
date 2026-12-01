@@ -51,6 +51,7 @@ COLUMNS = [
     "id", "name", "species", "breed", "age", "gender", "size", "area",
     "good_with_kids", "good_with_pets", "provider_type", "model_features",
     "is_hidden", "created_at", "updated_at", "photo_path", "photo_paths",
+    "care_instructions", "provider_name",
 ]
 
 
@@ -196,6 +197,11 @@ def _scale(value):
     return number if 1 <= number <= 5 else None
 
 
+def _as_int(value):
+    """A 1-5 answer as a whole number for the response (None when missing)."""
+    return None if value is None else int(round(float(value)))
+
+
 def _features(row):
     mf = row.get("model_features")
     if isinstance(mf, str):
@@ -279,6 +285,9 @@ def encode_listing(row, report):
     x = np.concatenate([shared, aux]).astype(np.float32)
     provider = fe.provider_feature_vector(pet_row)
 
+    # What the website shows for a match. Only what the provider (or the model_features column) really
+    # supplied is shown; the rest stays empty and the website says "Not provided".
+    kids_shown = mf.get("friendly_with_children") or ("Yes" if row.get("good_with_kids") else None)
     frame_row = {
         "pet_id": str(row["id"]),
         "pet_name": row.get("name") or "",
@@ -286,10 +295,19 @@ def encode_listing(row, report):
         "pet_breed": row.get("breed") or "",
         "pet_age": row.get("age") or "",
         "pet_sex": row.get("gender") or "",
-        "pet_size": row.get("size") or "",
+        "pet_size": row.get("size") or mf.get("pet_size_raw") or "",
         "photo_urls": photo_urls(row),  # so the matches the API returns show their photos
         "area": row.get("area"),
-        "provider_type": row.get("provider_type"),
+        "provider_type": row.get("provider_type") or row.get("provider_name"),
+        "pet_temperament": mf.get("pet_temperament"),
+        "friendly_with_children": kids_shown,
+        "interaction_other_animals": _as_int(other_animals),
+        "pet_activity_level": _as_int(pet_row["pet_activity_level"]),
+        "alone_tolerance": _as_int(pet_row["alone_tolerance"]),
+        "outdoor_frequency": mf.get("outdoor_frequency"),
+        "exercise": mf.get("exercise"),
+        "housing": mf.get("housing"),
+        "care_instructions": row.get("care_instructions"),
         "_origin": "provider",
     }
     return EncodedListing(x=x, provider=provider, frame_row=frame_row)
