@@ -1,0 +1,40 @@
+601 guardians x 239 pets | 91 fixed test guardians | K=5
+
+  RGCN baseline seed 42: pairwise 0.815 | P@5 0.697 | R@5 0.589 | F1@5 0.591 | Top-1 0.440/0.549
+  RGCN baseline seed 43: pairwise 0.802 | P@5 0.701 | R@5 0.594 | F1@5 0.596 | Top-1 0.473/0.582
+  RGCN baseline seed 44: pairwise 0.801 | P@5 0.708 | R@5 0.600 | F1@5 0.602 | Top-1 0.462/0.571
+  RGCN baseline seed 45: pairwise 0.802 | P@5 0.703 | R@5 0.596 | F1@5 0.598 | Top-1 0.571/0.681
+  RGCN baseline seed 46: pairwise 0.795 | P@5 0.677 | R@5 0.569 | F1@5 0.572 | Top-1 0.484/0.593
+  RGCN tuned (checkpoint, 1 seed): pairwise 0.843 | P@5 0.952 | R@5 0.844 | F1@5 0.846
+
+======================================================================================================================
+Test guardians, K=5, mean +- std over seeds (tuned = single saved checkpoint, so no std)
+======================================================================================================================
+setting                                                       Pairwise Pw gap>.05 Pw gap>.10   P@5 strict    P@5 ties   Recall@5     F1@5  Top1 strict  Top1 ties
+Random ranking                                                   0.502      0.502      0.503        0.022       0.129      0.022    0.024        0.003      0.113
+RGCN baseline (default, no aug, 800 ep)                          0.803      0.826      0.827        0.588       0.697      0.590    0.592        0.486      0.596
+RGCN tuned + augmentation (saved checkpoint)                     0.843      0.845      0.837        0.842       0.952      0.844    0.846        0.824      0.934
+
+Ceilings: P@5 ties-ok 1.000 | Recall@5 0.892 | F1@5 0.895 | Top-1 ties-ok 1.000 | pairwise 1.000
+Precision/Recall/F1 are tie-aware (a pet as good as the rule's 5th-best counts as relevant).
+
+======================================================================================================================
+Statistical analysis on 91 guardians (test)
+======================================================================================================================
+
+RGCN baseline (seed 42)  (n = 91 guardians, 239 pets)
+  Precision@5 strict, per guardian : mean 0.587, SD 0.265, 95% CI [0.532, 0.642]  (~2.9/5 pets)
+  Precision@5 ties-ok, per guardian: mean 0.697, SD 0.196, 95% CI [0.656, 0.738]
+  Top-1 match vs random (exact binomial vs 1/239): 40/91 = 44.0%, p < 0.001
+  Precision@5 vs random (one-sample t-test vs 0.021): t(90) = 20.40, p < 0.001
+  Pairwise ranking accuracy (descriptive proportion): all pairs 0.8148 | gap>0.05 0.8394 | gap>0.10 0.8414
+
+RGCN tuned (saved checkpoint)  (n = 91 guardians, 239 pets)
+  Precision@5 strict, per guardian : mean 0.842, SD 0.312, 95% CI [0.777, 0.907]  (~4.2/5 pets)
+  Precision@5 ties-ok, per guardian: mean 0.952, SD 0.096, 95% CI [0.932, 0.972]
+  Top-1 match vs random (exact binomial vs 1/239): 75/91 = 82.4%, p < 0.001
+  Precision@5 vs random (one-sample t-test vs 0.021): t(90) = 25.10, p < 0.001
+  Pairwise ranking accuracy (descriptive proportion): all pairs 0.8435 | gap>0.05 0.8447 | gap>0.10 0.8366
+
+Saved -> C:\Users\keneth\Downloads\pet_gnn_pipeline (1)\pet_gnn_pipeline\results\eval_baseline_vs_tuned.csv
+Text copy of this output (open in Notepad) -> C:\Users\keneth\Downloads\pet_gnn_pipeline (1)\pet_gnn_pipeline\results\eval_output_tuned_test.txt

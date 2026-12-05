@@ -1,0 +1,38 @@
+﻿species,breed,size_class,size_basis,size_detail,model_size_label,exercise_energy_tier,exercise_allowed,pets_in_csv
+Feline (Cat),Abyssinian,Medium,Estimated from typical adult weight - please verify,"typical adult weight about 6-10 lbs, like the chart's Medium breeds",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Feline (Cat),Bengal,Medium,From your breed size chart,"chart breed ""Bengal""",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Feline (Cat),Birman,Medium,Estimated from typical adult weight - please verify,"typical adult weight about 6-15 lbs, similar to British Shorthair",Average pet-size (35.5cm - 61cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Feline (Cat),Bombay,Medium,Estimated from typical adult weight - please verify,"typical adult weight about 6-11 lbs, like the chart's Medium breeds",Average pet-size (35.5cm - 61cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Feline (Cat),British Shorthair,Medium,From your breed size chart,"chart breed ""British Shorthair""",Average pet-size (35.5cm - 61cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Feline (Cat),Egyptian Mau,Medium,Estimated from typical adult weight - please verify,"typical adult weight about 6-14 lbs, like the chart's Medium breeds",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Feline (Cat),Maine Coon,Large,From your breed size chart,"chart breed ""Maine Coon""",Big pet-size (61cm and above),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Feline (Cat),Persian,Medium,From your breed size chart,"chart breed ""Persian""",Average pet-size (35.5cm - 61cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Feline (Cat),Ragdoll,Large,From your breed size chart,"chart breed ""Ragdoll""",Big pet-size (61cm and above),low,Less than 30 mins / 30 minutes to 1 hour,16
+Feline (Cat),Russian Blue,Medium,From your breed size chart,"chart breed ""Russian Blue""",Average pet-size (35.5cm - 61cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Feline (Cat),Siamese,Medium,From your breed size chart,"chart breed ""Siamese""",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Feline (Cat),Sphynx,Medium,Estimated from typical adult weight - please verify,your chart lists Sphynx as hairless/unique and NOT size-based; Medium by typical adult weight (about 6-12 lbs),Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),American Bulldog,Large,Estimated from typical adult weight - please verify,typical adult weight about 60-120 lbs -> Large (60-100 lbs),Big pet-size (61cm and above),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),American Pit Bull Terrier,Medium-Large,Estimated from typical adult weight - please verify,typical adult weight about 30-65 lbs -> Medium-Large (45-60 lbs),Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),Basset Hound,Medium,From your breed size chart,"chart breed ""Basset Hound"" (25-45 lbs)",Average pet-size (35.5cm - 61cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),Beagle,Medium,From your breed size chart,"chart breed ""Beagle"" (25-45 lbs)",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),Boxer,Medium-Large,From your breed size chart,"chart breed ""Boxer"" (45-60 lbs)",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),Chihuahua,Toy,From your breed size chart,"chart breed ""Chihuahua"" (under 10 lbs)",Tiny pet-size (20cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),English Cocker Spaniel,Medium,From your breed size chart,"chart breed ""Cocker Spaniel"" (25-45 lbs)",Average pet-size (35.5cm - 61cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),English Setter,Large,Estimated from typical adult weight - please verify,typical adult weight about 45-80 lbs -> Large (60-100 lbs),Big pet-size (61cm and above),high,1 - 2 hours,16
+Canine (Dog),German Shorthaired,Medium-Large,From your breed size chart,"chart breed ""German Shorthaired Pointer"" (45-60 lbs)",Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),Great Pyrenees,Giant,Estimated from typical adult weight - please verify,typical adult weight about 85-115 lbs -> Giant (over 100 lbs),Big pet-size (61cm and above),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),Havanese,Small,From your breed size chart,"chart breed ""Havanese"" (10-25 lbs)",Lap pet-size (20cm - 35.5cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Japanese Chin,Toy,Estimated from typical adult weight - please verify,typical adult weight about 4-9 lbs -> Toy (under 10 lbs),Tiny pet-size (20cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),Keeshond,Medium,Estimated from typical adult weight - please verify,typical adult weight about 35-45 lbs -> Medium (25-45 lbs),Average pet-size (35.5cm - 61cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Leonberger,Giant,Estimated from typical adult weight - please verify,typical adult weight about 90-170 lbs -> Giant (over 100 lbs),Big pet-size (61cm and above),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Miniature Pinscher,Toy,Estimated from typical adult weight - please verify,typical adult weight about 8-10 lbs -> Toy (under 10 lbs),Tiny pet-size (20cm),high,1 - 2 hours,16
+Canine (Dog),Newfoundland,Giant,Estimated from typical adult weight - please verify,typical adult weight about 100-150 lbs -> Giant (over 100 lbs),Big pet-size (61cm and above),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),Pomeranian,Toy,From your breed size chart,"chart breed ""Pomeranian"" (under 10 lbs)",Tiny pet-size (20cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Pug,Small,From your breed size chart,"chart breed ""Pug"" (10-25 lbs)",Lap pet-size (20cm - 35.5cm),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),Saint Bernard,Giant,From your breed size chart,"chart breed ""Saint Bernard"" (over 100 lbs)",Big pet-size (61cm and above),low,Less than 30 mins / 30 minutes to 1 hour,16
+Canine (Dog),Samoyed,Medium-Large,Estimated from typical adult weight - please verify,typical adult weight about 35-65 lbs -> Medium-Large (45-60 lbs),Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),Scottish Terrier,Small,Estimated from typical adult weight - please verify,typical adult weight about 18-22 lbs -> Small (10-25 lbs),Lap pet-size (20cm - 35.5cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Shiba Inu,Small,From your breed size chart,"chart breed ""Shiba Inu"" (10-25 lbs)",Lap pet-size (20cm - 35.5cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Staffordshire Bull Terrier,Medium,From your breed size chart,"chart breed ""Staffordshire Bull Terrier"" (25-45 lbs)",Average pet-size (35.5cm - 61cm),medium,30 minutes to 1 hour / 1 - 2 hours,16
+Canine (Dog),Wheaten Terrier,Medium,Estimated from typical adult weight - please verify,typical adult weight about 30-40 lbs -> Medium (25-45 lbs),Average pet-size (35.5cm - 61cm),high,1 - 2 hours,16
+Canine (Dog),Yorkshire Terrier,Toy,From your breed size chart,"chart breed ""Yorkshire Terrier"" (under 10 lbs)",Tiny pet-size (20cm),medium,30 minutes to 1 hour / 1 - 2 hours,16

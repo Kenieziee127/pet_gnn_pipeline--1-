@@ -1,0 +1,15 @@
+﻿column,meaning_after_clarification,values,still_to_confirm
+species,Species of the pet: Feline (Cat) or Canine (Dog). Replaces the old column pet_type.,Feline (Cat) | Canine (Dog),
+species_code,The same species as one word (Cat / Dog). This is the value stored in the database and used by the website.,Cat | Dog,
+pet_size,"Objective adult size class of the BREED (not of the individual animal). It does not depend on age, sex, lifestyle, environment or body condition: a German Shepherd puppy is still Large and an obese Chihuahua is still Toy. Dogs use the weight classes of the dog size chart: Toy (under 10 lbs), Small (10-25), Medium (25-45), Medium-Large (45-60), Large (60-100), Giant (over 100). Cats use the cat chart: Small, Medium, Large.",Toy | Small | Medium | Medium-Large | Large | Giant,Your note lists five classes (no Large); the dog chart has six. Confirm that Large is kept.
+pet_size_basis,"Where the size class comes from: the breed size chart, or an estimate from typical adult weight.",From your breed size chart | Estimated from typical adult weight - please verify,Verify every 'Estimated' breed in breed_size_reference.csv.
+pet_size_note,The reasoning behind the class of that breed.,text,
+pet_size_model,"The matching label on the OLD 4-size scale (Tiny, Lap, Average, Big) that the trained recommender understands. Temporary bridge only; the recommender should be retrained on the new scale and the preference form options changed to match.",old 4-size labels,
+pet_size_original,The size label this file had before the revision (kept for traceability).,old 4-size labels,
+pet_temperament,Behaviour style of the pet. 'Low daily energy' means calm and relaxed with little need for activity; it does NOT mean lethargic or unwell.,7 descriptions,
+grooming_frequency_dup,"How often the pet is groomed, counted per MONTH (not per week). Grooming is done both by a professional and at home. Answered on a 1-5 scale.",1-5,"You did not answer 'self-grooming or by bath?'. Decide whether grooming means bathing, self-grooming or both."
+home_grooming,How much grooming the owner does at home (1-5 scale).,1-5,Confirm the meaning of 1 and 5 on the scale.
+petshop_visit,How often the pet visits for care outside the home. Your answer for the vet-clinic branch: wellness check-up.,1-5,"Pet shop or veterinary clinic? If a pet shop, which services are included (grooming, boarding, ...)? Please specify."
+outdoor_frequency,How often the pet goes outdoors. 'None (Indoor activity/exercise only)' is only valid when the housing is Indoor.,None | Twice a week | More than two times a week | Once a day | Twice a day,
+housing,"Where the pet lives: Indoor (no open space), Outdoor (house with open space), or Both.",Indoor | Outdoor | Both,
+exercise,"Total exercise per day: outdoor and indoor activities and walking/strolls. Never more than 2 hours, and it depends on the breed (see exercise_energy_tier in breed_size_reference.csv).",Less than 30 mins | 30 minutes to 1 hour | 1 - 2 hours,Energy tier of each breed is a general-profile estimate: please verify.

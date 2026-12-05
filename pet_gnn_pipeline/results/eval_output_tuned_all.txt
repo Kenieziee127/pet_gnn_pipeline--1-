@@ -1,0 +1,28 @@
+601 guardians x 239 pets | 91 fixed test guardians | K=5
+
+  RGCN tuned (checkpoint, 1 seed): pairwise 0.843 | P@5 0.952 | R@5 0.844 | F1@5 0.846
+
+======================================================================================================================
+Test guardians, K=5, mean +- std over seeds (tuned = single saved checkpoint, so no std)
+======================================================================================================================
+setting                                                       Pairwise Pw gap>.05 Pw gap>.10   P@5 strict    P@5 ties   Recall@5     F1@5  Top1 strict  Top1 ties
+Random ranking                                                   0.502      0.502      0.503        0.022       0.129      0.022    0.024        0.003      0.113
+RGCN tuned + augmentation (saved checkpoint)                     0.843      0.845      0.837        0.842       0.952      0.844    0.846        0.824      0.934
+
+Ceilings: P@5 ties-ok 1.000 | Recall@5 0.892 | F1@5 0.895 | Top-1 ties-ok 1.000 | pairwise 1.000
+Precision/Recall/F1 are tie-aware (a pet as good as the rule's 5th-best counts as relevant).
+
+======================================================================================================================
+Statistical analysis on 601 guardians (all)
+NOTE: 'all' includes guardians the models were trained on, so those numbers are optimistic.
+======================================================================================================================
+
+RGCN tuned (saved checkpoint)  (n = 601 guardians, 239 pets)
+  Precision@5 strict, per guardian : mean 0.857, SD 0.291, 95% CI [0.833, 0.880]  (~4.3/5 pets)
+  Precision@5 ties-ok, per guardian: mean 0.951, SD 0.092, 95% CI [0.944, 0.958]
+  Top-1 match vs random (exact binomial vs 1/239): 510/601 = 84.9%, p < 0.001
+  Precision@5 vs random (one-sample t-test vs 0.021): t(600) = 70.41, p < 0.001
+  Pairwise ranking accuracy (descriptive proportion): all pairs 0.8480 | gap>0.05 0.8495 | gap>0.10 0.8414
+
+Saved -> C:\Users\keneth\Downloads\pet_gnn_pipeline (1)\pet_gnn_pipeline\results\eval_baseline_vs_tuned.csv
+Text copy of this output (open in Notepad) -> C:\Users\keneth\Downloads\pet_gnn_pipeline (1)\pet_gnn_pipeline\results\eval_output_tuned_all.txt

@@ -151,6 +151,25 @@ EXERCISE_LOOKUP = _build_groups(EXERCISE_GROUPS)
 HOUSING_LOOKUP = _build_groups(HOUSING_GROUPS)
 PET_PLACE_LOOKUP = _build_groups(PET_PLACE_GROUPS)
 
+# ---- Options of the redesigned preference form (added Dec 2026) -----------------------------
+# These are ALIASES for the scale the trained model already knows. No existing value moves and
+# the vector layout is unchanged, so graph.pt and the trained model stay valid (no retraining).
+# Keys are lower case, because lookup() lower-cases what it is given.
+_SIZE_TINY = SIZE_LOOKUP["tiny pet-size (20cm)"]
+_SIZE_LAP = SIZE_LOOKUP["lap pet-size (20cm - 35.5cm)"]
+_SIZE_AVERAGE = SIZE_LOOKUP["average pet-size (35.5cm - 61cm)"]
+_SIZE_BIG = SIZE_LOOKUP["big pet-size (61cm and above)"]
+SIZE_LOOKUP.update({
+    "toy breed (26cm)": _SIZE_TINY,
+    "small breed (27cm-40cm)": _SIZE_LAP,
+    "medium breed (41cm-55cm)": _SIZE_AVERAGE,
+    "large breed (56cm-70cm)": round((_SIZE_AVERAGE + _SIZE_BIG) / 2, 3),  # halfway average -> big
+    "giant breed (71cm+)": _SIZE_BIG,
+})
+# "30 minutes" sits halfway between "less than 30 minutes" and "30 minutes to 1 hour".
+EXERCISE_LOOKUP["30 minutes"] = round(
+    (EXERCISE_LOOKUP["less than 30 minutes"] + EXERCISE_LOOKUP["30 minutes to 1 hour"]) / 2, 3)
+
 
 def _rank_lookup(v, vocab, lo, hi):
     return (lo + hi) / 2  # unused fallback, kept for API symmetry

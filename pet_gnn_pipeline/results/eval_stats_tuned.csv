@@ -1,0 +1,2 @@
+model,n,pairwise_all,pairwise_m05,pairwise_m10,top1_matched,top1_rate,top1_p,p5_t,p5_df,p5_p,p5_random,p5_strict,p5_strict_sd,p5_strict_lo,p5_strict_hi,p5_ties,p5_ties_sd,p5_ties_lo,p5_ties_hi
+RGCN tuned (saved checkpoint),601,0.848014,0.849521,0.841406,510,0.848586,0.0,70.407868,600,0.0,0.020921,0.856572,0.290965,0.833263,0.879882,0.951082,0.092031,0.943709,0.958454
