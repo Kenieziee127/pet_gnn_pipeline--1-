@@ -166,6 +166,21 @@ SIZE_LOOKUP.update({
     "large breed (56cm-70cm)": round((_SIZE_AVERAGE + _SIZE_BIG) / 2, 3),  # halfway average -> big
     "giant breed (71cm+)": _SIZE_BIG,
 })
+# "Medium-Large Breed" sits halfway between "Medium" (average) and "Large", on the same scale.
+SIZE_LOOKUP["medium-large breed"] = round(
+    (SIZE_LOOKUP["medium breed (41cm-55cm)"] + SIZE_LOOKUP["large breed (56cm-70cm)"]) / 2, 3)
+
+# Age options of the redesigned form. "Less than 5 months old" is the youngest step. The form's
+# last option merges two steps the model was trained on ("1 year - 5 years" and "5 years and
+# above"), so it sits halfway between them.
+_AGE_YOUNGEST = AGE_LOOKUP["puppy/kitten (less than 5 months)"]
+_AGE_1_TO_5 = AGE_LOOKUP["1 year old - 5 years old"]
+_AGE_5_PLUS = AGE_LOOKUP["5 years old above"]
+AGE_LOOKUP.update({
+    "less than 5 months old": _AGE_YOUNGEST,
+    "1 year old - 5 years old and above": round((_AGE_1_TO_5 + _AGE_5_PLUS) / 2, 3),
+})
+
 # "30 minutes" sits halfway between "less than 30 minutes" and "30 minutes to 1 hour".
 EXERCISE_LOOKUP["30 minutes"] = round(
     (EXERCISE_LOOKUP["less than 30 minutes"] + EXERCISE_LOOKUP["30 minutes to 1 hour"]) / 2, 3)
